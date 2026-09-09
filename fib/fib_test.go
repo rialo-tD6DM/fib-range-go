@@ -40,3 +40,17 @@ func TestRange(t *testing.T) {
 		})
 	}
 }
+
+func TestAt(t *testing.T) {
+	got, err := At(12)
+	if err != nil {
+		t.Fatalf("At(12) error = %v", err)
+	}
+	if got.String() != "144" {
+		t.Fatalf("At(12) = %s, want 144", got.String())
+	}
+
+	if _, err := At(-1); err == nil {
+		t.Fatal("At(-1) error = nil, want error")
+	}
+}
