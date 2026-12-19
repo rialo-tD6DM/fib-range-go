@@ -55,6 +55,18 @@ func TestRunPrintsRange(t *testing.T) {
 	}
 }
 
+func TestRunAcceptsLimitAfterStart(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"100", "--limit", "2"}, &stdout, &stderr)
+	if code != 0 {
+		t.Fatalf("run exit = %d, want 0; stderr = %q", code, stderr.String())
+	}
+	const want = "354224848179261915075\n573147844013817084101\n"
+	if got := stdout.String(); got != want {
+		t.Fatalf("stdout = %q, want %q", got, want)
+	}
+}
+
 func TestRunRejectsZeroLimit(t *testing.T) {
 	var stdout, stderr bytes.Buffer
 	code := run([]string{"--limit", "0"}, &stdout, &stderr)
